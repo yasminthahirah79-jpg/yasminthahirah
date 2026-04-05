@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasmin Thahirah | Portofolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.light {
+            background: #ffffff;
+            color: #1a1a2e;
+        }
+
+        body.dark {
+            background: #0f0f1a;
+            color: #e0e0e0;
+        }
+
+        .navbar {
+            padding: 20px 0;
+            border-bottom: 1px solid;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        body.light .navbar {
+            background: #ffffff;
+            border-bottom-color: #f0f0f0;
+        }
+        body.dark .navbar {
+            background: #0f0f1a;
+            border-bottom-color: #2a2a3a;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        body.light .logo {
+            color: #1a1a2e;
+        }
+        body.dark .logo {
+            color: #ffffff;
+        }
+        .nav-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .lang-btn, .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        body.light .lang-btn, body.light .theme-toggle {
+            background: #f0f0f0;
+            color: #1a1a2e;
+        }
+        body.dark .lang-btn, body.dark .theme-toggle {
+            background: #2a2a3a;
+            color: #e0e0e0;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        body.light .nav-links a {
+            color: #4a4a6a;
+        }
+        body.dark .nav-links a {
+            color: #b0b0c0;
+        }
+        body.light .nav-links a:hover, body.dark .nav-links a:hover {
+            color: #db2777;
+        }
+
+        .hero {
+            padding: 60px 0 80px;
+            transition: background 0.3s;
+        }
+        body.light .hero {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffffff 100%);
+        }
+        body.dark .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+        }
+        .hero .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text .hello {
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+        body.light .hero-text .hello {
+            color: #db2777;
+        }
+        body.dark .hero-text .hello {
+            color: #f472b6;
+        }
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        body.light .hero-text h1 {
+            color: #1e1e2a;
+        }
+        body.dark .hero-text h1 {
+            color: #ffffff;
+        }
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-text .tagline {
+            font-size: 20px;
+            margin-bottom: 24px;
+            border-left: 4px solid #f472b6;
+            padding-left: 16px;
+        }
+        body.light .hero-text .tagline {
+            color: #5a5a7a;
+        }
+        body.dark .hero-text .tagline {
+            color: #b0b0c0;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 14px rgba(219,39,119,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            border: 2px solid #db2777;
+            padding: 10px 26px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+        }
+        body.light .btn-outline {
+            color: #db2777;
+        }
+        body.dark .btn-outline {
+            color: #f472b6;
+            border-color: #f472b6;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .photo-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fbcfe8;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+        }
+        body.dark .photo-container {
+            border-color: #db2777;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Menu Edit Foto - Rapi & Tersembunyi */
+        .photo-menu {
+            position: relative;
+            display: inline-block;
+            margin-top: 12px;
+        }
+        .menu-trigger {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .menu-trigger:hover {
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            transform: scale(1.05);
+        }
+        .dropdown-menu {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 16px;
+            padding: 8px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 200;
+            min-width: 160px;
+        }
+        body.dark .dropdown-menu {
+            background: #1e1e2e;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .dropdown-menu button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        body.light .dropdown-menu button {
+            color: #1a1a2e;
+        }
+        body.dark .dropdown-menu button {
+            color: #e0e0e0;
+        }
+        .dropdown-menu button:hover {
+            background: #f0f0f0;
+        }
+        body.dark .dropdown-menu button:hover {
+            background: #2a2a3a;
+        }
+        .photo-menu:hover .dropdown-menu {
+            display: block;
+        }
+        #photoUpload {
+            display: none;
+        }
+
+        /* Modal Editor */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 90%;
+            width: 600px;
+        }
+        body.dark .modal-content {
+            background: #1a1a2e;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .modal-header h3 {
+            font-size: 20px;
+        }
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .img-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f0f0f0;
+        }
+        .img-container img {
+            max-width: 100%;
+            display: block;
+        }
+        .modal-controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .crop-btn {
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        body.light .section-subtitle {
+            color: #6b6b8a;
+        }
+        body.dark .section-subtitle {
+            color: #a0a0b0;
+        }
+        .services-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .service-card {
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: 0.3s;
+            width: 280px;
+        }
+        body.light .service-card {
+            background: #ffffff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f3e8ff;
+        }
+        body.dark .service-card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a3a;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        .service-icon {
+            font-size: 56px;
+            color: #db2777;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        body.light .project-card {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f3e8ff;
+        }
+        body.dark .project-card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a3a;
+        }
+        .project-img {
+            height: 180px;
+            background: linear-gradient(135deg, #fbcfe8, #fce7f3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: #db2777;
+        }
+        body.dark .project-img {
+            background: linear-gradient(135deg, #2a1a3a, #1a1a2e);
+        }
+        .project-info {
+            padding: 24px;
+        }
+        .project-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .testimonial-card {
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        body.light .testimonial-card {
+            background: #fdf2f8;
+        }
+        body.dark .testimonial-card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a3a;
+        }
+        .testimonial-card i {
+            font-size: 48px;
+            color: #f472b6;
+            margin-bottom: 20px;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .contact-card {
+            padding: 16px 32px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        body.light .contact-card {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            color: #1e1e2a;
+        }
+        body.dark .contact-card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a3a;
+            color: #e0e0e0;
+        }
+        .contact-card i {
+            font-size: 24px;
+            color: #db2777;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+        body.light footer {
+            border-top: 1px solid #f0f0f0;
+            color: #8a8aaa;
+        }
+        body.dark footer {
+            border-top: 1px solid #2a2a3a;
+            color: #6a6a8a;
+        }
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 36px; }
+            .navbar .container { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 20px; }
+            .section { padding: 50px 0; }
+            .photo-container { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body class="light">
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">Yasmin Thahirah</div>
+            <div class="nav-controls">
+                <button class="lang-btn" id="langBtn">🇬🇧 English</button>
+                <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#services">Keahlian</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <span class="hello"> Halo, Saya </span>
+                <h1>Yasmin <span>Thahirah</span></h1>
+                <div class="tagline">
+                    Mahasiswa Teknik Informatika | Semester 4 <br>
+                    Cooking & Makeup Enthusiast
+                </div>
+                <p style="margin-bottom: 30px;">Sedang belajar mengembangkan website dan mengeksplorasi dunia teknologi dengan sentuhan kreativitas.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn-primary">Hubungi Saya</a>
+                    <a href="#projects" class="btn-outline">Lihat Proyek</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="photo-container">
+                    <img id="profilePhoto" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Yasmin Thahirah">
+                </div>
+                <div class="photo-menu">
+                    <button class="menu-trigger" id="menuTrigger">⚙️</button>
+                    <div class="dropdown-menu">
+                        <button id="uploadBtn"><i class="fas fa-upload"></i> Ganti Foto</button>
+                        <button id="editBtn"><i class="fas fa-edit"></i> Edit Posisi</button>
+                        <button id="savePermanentBtn"><i class="fas fa-save"></i> Simpan Permanen</button>
+                        <button id="resetBtn"><i class="fas fa-undo"></i> Reset Default</button>
+                    </div>
+                </div>
+                <input type="file" id="photoUpload" accept="image/jpeg, image/png, image/jpg">
+            </div>
+        </div>
+    </section>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✂️ Edit Foto</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="img-container">
+                <img id="cropImage" src="">
+            </div>
+            <div class="modal-controls">
+                <button class="edit-btn" id="zoomInBtn">🔍 Perbesar</button>
+                <button class="edit-btn" id="zoomOutBtn">🔍 Perkecil</button>
+                <button class="edit-btn" id="rotateLeftBtn">🔄 Putar Kiri</button>
+                <button class="edit-btn" id="rotateRightBtn">🔄 Putar Kanan</button>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="crop-btn" id="saveCropBtn">💾 Simpan Hasil Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title"> Keahlian </h2>
+            <p class="section-subtitle">Yang saya sukai dan tekuni</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Cooking</h3>
+                    <p>Memasak berbagai hidangan sederhana hingga menengah. Hobi yang ditekuni sejak lama dengan rasa cinta.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Makeup</h3>
+                    <p>Ketertarikan dalam dunia tata rias dan personal styling untuk berbagai acara. Kreativitas tanpa batas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">📌 Proyek Unggulan 📌</h2>
+            <p class="section-subtitle">Karya selama masa perkuliahan</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img"><i class="fas fa-file-code"></i></div>
+                    <div class="project-info">
+                        <h3>Basic HTML Web Page</h3>
+                        <p>Membuat halaman web sederhana menggunakan HTML untuk memahami struktur dasar sebuah website.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img"><i class="fab fa-css3-alt"></i></div>
+                    <div class="project-info">
+                        <h3>Simple Styling with CSS</h3>
+                        <p>Menerapkan CSS dasar untuk memperindah tampilan halaman web agar lebih menarik dan rapi.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img"><i class="fas fa-user-astronaut"></i></div>
+                    <div class="project-info">
+                        <h3>Personal Web Profile</h3>
+                        <p>Mengembangkan website profil pribadi yang sedang kamu lihat ini. Belajar sambil berkarya!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"Belajar teknologi itu menyenangkan apalagi ketika bisa dikombinasikan dengan passion seperti memasak dan merias. Setiap hari adalah proses untuk menjadi lebih baik."</p>
+                <strong>— Yasmin Thahirah</strong>
+                <p style="font-size: 14px; margin-top: 10px;">Mahasiswa Teknik Informatika</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">📱 Hubungi Saya 📱</h2>
+            <p class="section-subtitle">Senang bisa terhubung denganmu</p>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/yasminthrh?igsh=NTg2bHhlMm0wODMw&utm_source=qr" target="_blank" class="contact-card">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://wa.me/6282268415784" target="_blank" class="contact-card">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="mailto:yasminthahirah79@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yasmin Thahirah | Pidie, Aceh</p>
+        </div>
+    </footer>
+
+    <script>
+        const profilePhoto = document.getElementById('profilePhoto');
+        const photoUpload = document.getElementById('photoUpload');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const editBtn = document.getElementById('editBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const savePermanentBtn = document.getElementById('savePermanentBtn');
+        const editModal = document.getElementById('editModal');
+        const closeModal = document.getElementById('closeModal');
+        const cropImage = document.getElementById('cropImage');
+        const saveCropBtn = document.getElementById('saveCropBtn');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const rotateLeftBtn = document.getElementById('rotateLeftBtn');
+        const rotateRightBtn = document.getElementById('rotateRightBtn');
+
+        let cropper = null;
+
+        function savePhotoPermanently() {
+            localStorage.setItem('yasminProfilePhoto', profilePhoto.src);
+            alert('✅ Foto disimpan permanen! Tidak hilang meskipun refresh.');
+        }
+
+        function loadSavedPhoto() {
+            const saved = localStorage.getItem('yasminProfilePhoto');
+            if (saved) profilePhoto.src = saved;
+        }
+        loadSavedPhoto();
+
+        uploadBtn.addEventListener('click', () => photoUpload.click());
+        photoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => { profilePhoto.src = event.target.result; };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (confirm('Reset ke foto default?')) {
+                profilePhoto.src = "https://randomuser.me/api/portraits/women/68.jpg";
+            }
+        });
+
+        savePermanentBtn.addEventListener('click', savePhotoPermanently);
+
+        editBtn.addEventListener('click', () => {
+            cropImage.src = profilePhoto.src;
+            editModal.style.display = 'flex';
+            if (cropper) cropper.destroy();
+            cropper = new Cropper(cropImage, {
+                aspectRatio: 1, viewMode: 1, dragMode: 'move',
+                cropBoxMovable: true, cropBoxResizable: true,
+                zoomable: true, rotatable: true, scalable: true,
+            });
+        });
+
+        zoomInBtn.addEventListener('click', () => cropper.zoom(0.1));
+        zoomOutBtn.addEventListener('click', () => cropper.zoom(-0.1));
+        rotateLeftBtn.addEventListener('click', () => cropper.rotate(-90));
+        rotateRightBtn.addEventListener('click', () => cropper.rotate(90));
+
+        saveCropBtn.addEventListener('click', () => {
+            const cropped = cropper.getCroppedCanvas().toDataURL();
+            profilePhoto.src = cropped;
+            editModal.style.display = 'none';
+            cropper.destroy();
+            cropper = null;
+            alert('Hasil edit siap. Klik "Simpan Permanen" jika ingin menyimpan.');
+        });
+
+        closeModal.addEventListener('click', () => {
+            editModal.style.display = 'none';
+            if (cropper) cropper.destroy();
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target === editModal) {
+                editModal.style.display = 'none';
+                if (cropper) cropper.destroy();
+            }
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light')) {
+                body.classList.remove('light'); body.classList.add('dark');
+                themeToggle.innerHTML = '☀️ Light';
+            } else {
+                body.classList.remove('dark'); body.classList.add('light');
+                themeToggle.innerHTML = '🌙 Dark';
+            }
+        });
+
+        let lang = 'id';
+        const langBtn = document.getElementById('langBtn');
+        langBtn.addEventListener('click', () => {
+            if (lang === 'id') {
+                document.querySelector('.hello').innerHTML = ' Hello, I\'m ';
+                document.querySelector('.tagline').innerHTML = 'Informatics Engineering Student | Semester 4 <br> Cooking & Makeup Enthusiast';
+                document.querySelector('.hero-text p').innerHTML = 'Currently learning to develop websites and exploring the world of technology with a touch of creativity.';
+                document.querySelector('.btn-primary').innerHTML = 'Contact Me';
+                document.querySelector('.btn-outline').innerHTML = 'View Projects';
+                document.querySelector('#services h2').innerHTML = ' My Skills ';
+                document.querySelector('#services .section-subtitle').innerHTML = 'What I love and do';
+                document.querySelector('#projects h2').innerHTML = '📌 Featured Projects 📌';
+                document.querySelector('#projects .section-subtitle').innerHTML = 'My work during college';
+                document.querySelector('#contact h2').innerHTML = '📱 Contact Me 📱';
+                document.querySelector('#contact .section-subtitle').innerHTML = 'Happy to connect with you';
+                lang = 'en';
+                langBtn.innerHTML = '🇮🇩 Indonesia';
+            } else {
+                document.querySelector('.hello').innerHTML = ' Halo, Saya ';
+                document.querySelector('.tagline').innerHTML = 'Mahasiswa Teknik Informatika | Semester 4 <br> Cooking & Makeup Enthusiast';
+                document.querySelector('.hero-text p').innerHTML = 'Sedang belajar mengembangkan website dan mengeksplorasi dunia teknologi dengan sentuhan kreativitas.';
+                document.querySelector('.btn-primary').innerHTML = 'Hubungi Saya';
+                document.querySelector('.btn-outline').innerHTML = 'Lihat Proyek';
+                document.querySelector('#services h2').innerHTML = ' Keahlian ';
+                document.querySelector('#services .section-subtitle').innerHTML = 'Yang saya sukai dan tekuni';
+                document.querySelector('#projects h2').innerHTML = '📌 Proyek Unggulan 📌';
+                document.querySelector('#projects .section-subtitle').innerHTML = 'Karya selama masa perkuliahan';
+                document.querySelector('#contact h2').innerHTML = '📱 Hubungi Saya 📱';
+                document.querySelector('#contact .section-subtitle').innerHTML = 'Senang bisa terhubung denganmu';
+                lang = 'id';
+                langBtn.innerHTML = '🇬🇧 English';
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
